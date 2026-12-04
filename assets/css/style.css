@@ -1422,11 +1422,28 @@ p {
   color: var(--copper);
 }
 
+.booking__map {
+  margin-top: 26px;
+}
+
+.booking__map-frame {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--line);
+  background: var(--paper-3);
+}
+
+.booking__map-link {
+  margin-top: 12px;
+}
+
 .booking__links {
   display: flex;
   flex-wrap: wrap;
   gap: 12px 28px;
-  margin-top: 26px;
+  margin-top: 20px;
 }
 
 .booking-form {
