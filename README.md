@@ -47,7 +47,7 @@ python -m http.server 8000
 | Email для заявок | `assets/js/main.js` (`mailto:`) | `hello@vladyslava.example` |
 | Instagram | `index.html` | `@vladyslava.face.therapist` |
 | Адреса / графік | `index.html` | «Львів, центр», Пн–Сб 10:00–20:00 |
-| Домен | `index.html`: `canonical`, `og:url`, JSON-LD `url`/`image` | `https://vladyslava-novak.github.io/` |
+| Домен | `index.html`: `canonical`, `og:url`, JSON-LD `url`/`image`, `robots.txt` | `https://des3uct0r.github.io/vladyslava-face/` |
 
 Після зміни домену оновіть **усі** абсолютні URL: `canonical`,
 `og:url`, `og:image`, `twitter` та блок JSON-LD.

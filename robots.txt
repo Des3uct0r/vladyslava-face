@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://des3uct0r.github.io/vladyslava-face/sitemap.xml
