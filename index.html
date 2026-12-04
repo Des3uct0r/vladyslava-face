@@ -6,7 +6,19 @@
   <title>Владислава Новак — фейс-терапевт у Львові | Масаж обличчя без ін’єкцій</title>
   <meta name="description" content="Фейс-терапія у Львові: міофасціальний, лімфодренажний і скульптурний масаж обличчя. Природне омолодження без ін’єкцій, міжнародна сертифікація Швейцарії. Запис на діагностику.">
   <meta name="theme-color" content="#f3f1eb">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("vladyslava-theme");
+        var dark =
+          saved === "dark" ||
+          (saved !== "light" &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      } catch (e) {}
+    })();
+  </script>
   <link rel="canonical" href="https://des3uct0r.github.io/vladyslava-face/">
 
   <meta property="og:type" content="website">
@@ -83,6 +95,16 @@
         <a href="#booking">Контакти</a>
       </nav>
 
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Увімкнути темну тему">
+        <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8 8.7 8.7 0 1 0 20.2 14.6Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
+        <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </button>
+
       <a class="btn btn--nav" href="#booking">Записатися</a>
 
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Відкрити меню">
@@ -100,6 +122,16 @@
         <a href="#booking"><span>06</span>Контакти</a>
       </nav>
       <a class="btn btn--wide" href="#booking">Записатися на діагностику</a>
+      <button class="theme-toggle theme-toggle--menu" type="button" data-theme-toggle>
+        <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8 8.7 8.7 0 1 0 20.2 14.6Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
+        <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span class="theme-toggle__text">Темна тема</span>
+      </button>
       <a class="mobile-menu__ig" href="https://www.instagram.com/vladyslava.face.therapist/" target="_blank" rel="noopener">@vladyslava.face.therapist</a>
     </div>
   </header>
@@ -159,7 +191,7 @@
               <p class="approach__cred">Фейс-терапевт. Міжнародна сертифікація, Швейцарія.</p>
             </div>
             <p class="lead">Обличчя має понад 40 м’язів. Вони тримають овал, беруть участь у міміці й реагують на стрес раніше, ніж шкіра.</p>
-            <p>Коли частина м’язів перебуває в хронічному напруженні, а інша втрачає тонус, з’являються набряки, заломи й асиметрія. Крем не змінює цю механіку. Руки — можуть.</p>
+            <p>Коли частина м’язів перебуває в хронічному напруженні, а інша втрачає тонус, з’являються набряки, заломи й асиметрія. Крем не змінює цю механіку. Саме руки — це головний інструмент у цій терапії.</p>
             <p>Я починаю з діагностики: дивлюся, як рухається обличчя, де затиснута щелепа, які зони тягнуть овал донизу. Далі будую протокол під вас — без апаратів, ін’єкцій і обіцянок «нового обличчя за один сеанс».</p>
 
             <ul class="principles">

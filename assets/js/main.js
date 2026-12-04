@@ -8,6 +8,67 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- Theme ---------- */
+
+  var THEME_KEY = "vladyslava-theme";
+  var themeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  var themeToggles = Array.prototype.slice.call(
+    document.querySelectorAll("[data-theme-toggle]")
+  );
+  var root = document.documentElement;
+
+  function storedTheme() {
+    try {
+      var value = localStorage.getItem(THEME_KEY);
+      return value === "light" || value === "dark" ? value : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function systemTheme() {
+    return themeQuery.matches ? "dark" : "light";
+  }
+
+  function applyTheme(theme, persist) {
+    root.setAttribute("data-theme", theme);
+
+    if (themeMeta) {
+      themeMeta.setAttribute("content", theme === "dark" ? "#0f1512" : "#f3f1eb");
+    }
+
+    themeToggles.forEach(function (button) {
+      var text = button.querySelector(".theme-toggle__text");
+      if (text) {
+        text.textContent = theme === "dark" ? "Світла тема" : "Темна тема";
+      } else {
+        button.setAttribute(
+          "aria-label",
+          theme === "dark" ? "Увімкнути світлу тему" : "Увімкнути темну тему"
+        );
+      }
+    });
+
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch (e) {}
+    }
+  }
+
+  applyTheme(root.getAttribute("data-theme") || storedTheme() || systemTheme());
+
+  themeToggles.forEach(function (button) {
+    button.addEventListener("click", function () {
+      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+    });
+  });
+
+  themeQuery.addEventListener("change", function () {
+    if (!storedTheme()) applyTheme(systemTheme());
+  });
+
   /* ---------- Header state ---------- */
 
   var header = document.querySelector(".site-header");
@@ -66,7 +127,9 @@
       if (event.key !== "Tab") return;
 
       var items = [menuBtn].concat(
-        Array.prototype.slice.call(mobileMenu.querySelectorAll("a[href]"))
+        Array.prototype.slice.call(
+          mobileMenu.querySelectorAll("a[href], button:not([disabled])")
+        )
       );
       var first = items[0];
       var last = items[items.length - 1];
